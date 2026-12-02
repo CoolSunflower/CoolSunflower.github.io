@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Adarsh Gupta</title>
+  <meta name="description" content="Adarsh Gupta — research in persistent spatial representations, multimodal SLAM, graph learning, biomedical machine learning and embodied AI.">
+  <link rel="canonical" href="./">
+  <meta property="og:title" content="Adarsh Gupta">
+  <meta property="og:description" content="Researcher / Engineer working across robotics, spatial AI, graph learning and machine learning.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Original local identity assets. Keep these files at the repository root. -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <style>
+    /* The original Supply family is used throughout. Its weight mapping follows
+       the reference: Light 200, Regular 300, Medium 400. */
+    @font-face { font-family: "Supply"; src: url("fonts/Supply-Light.otf") format("opentype"); font-weight: 200; font-display: block; }
+    @font-face { font-family: "Supply"; src: url("fonts/Supply-Regular.otf") format("opentype"); font-weight: 300; font-display: block; }
+    @font-face { font-family: "Supply"; src: url("fonts/Supply-Medium.otf") format("opentype"); font-weight: 400; font-display: block; }
+
+    /* Retained local type-library font declarations from the reference. The
+       academic site does not open a type specimen playground, but keeping the
+       declarations makes the original font bundle reusable without remapping. */
+    @font-face { font-family: "TL DAZ Neue"; src: url("fonts/library/daz-neue-regular.woff") format("woff"); font-display: swap; }
+    @font-face { font-family: "TL DAZ"; src: url("fonts/library/daz-regular.woff") format("woff"); font-display: swap; }
+    @font-face { font-family: "TL Anatom Geometric"; src: url("fonts/library/anatom-geometric.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Anatom Curved"; src: url("fonts/library/anatom-curved.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Anatom Geodots"; src: url("fonts/library/anatom-geodots.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Anatom Fracture"; src: url("fonts/library/anatom-fracture.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Anatom Hollow"; src: url("fonts/library/anatom-hollow.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Ravenmore"; src: url("fonts/library/ravenmore-regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Bloks"; src: url("fonts/library/bloks-regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Bloks Gapped"; src: url("fonts/library/bloks-gapped.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Forge Display"; src: url("fonts/library/forge-display-regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "TL Protest Display"; src: url("fonts/library/protest-display-regular.woff2") format("woff2"); font-display: swap; }
+
+    :root {
+      --paper: #fff;
+      --ink: #000;
+      --accent: #1E90FF;
+      --muted: #777;
+      --mono: "Supply", "Courier New", monospace;
+      --receipt-width: 280px;
+      --stage-left: 348px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--paper); color: var(--ink); font-family: var(--mono);
+      font-size: 13px; line-height: 16.5px; font-weight: 200;
+      text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased;
+    }
+    button, a { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+    button { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+    a { text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    /* Weight states are the same three-weight system as the reference. */
+    body.active .receipt, body.active .receipt * { font-weight: 200; }
+    body.active .receipt .on, body.active .receipt .on * { font-weight: 400; }
+    .receipt button:hover, .receipt button:hover *, .receipt a:hover,
+    .receipt a:focus-visible, .receipt button:focus-visible { font-weight: 400; }
+    body:not(.active) .receipt [data-go="home"] { pointer-events: none; }
+
+    /* Receipt: fixed left column, header, dividers and numbered research index. */
+    .receipt {
+      position: fixed; top: 16px; left: 20px; width: var(--receipt-width);
+      z-index: 5; text-transform: uppercase; font-size: 14px;
+      line-height: calc(14px * 16.5 / 13);
+    }
+    .receipt p, .receipt ol { margin: 0; padding: 0; }
+    .line { display: block; white-space: nowrap; }
+    .split, .works .line, .meta .line { display: flex; justify-content: space-between; gap: 10px; }
+    .meta .line { gap: 12px; }
+    .right { text-align: right; }
+    .top-links { display: grid; justify-items: end; gap: 0; }
+    .top-links .line { width: fit-content; text-align: right; }
+    .name { letter-spacing: .015em; }
+    .role { color: #444; }
+    .rule {
+      height: 1px; width: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='1'%3E%3Crect y='.35' width='2' height='.3'/%3E%3C/svg%3E") 1px 0 / 4px 1px repeat-x;
+    }
+    .r1, .r2 { margin: 4.8px 0 4.1px; }
+    .r3 { margin: 4.8px 0 0; }
+    .heading { margin: 0 0 1px !important; }
+    .works { list-style: none; }
+    .works .line { width: 100%; }
+    .works .n { width: 2ch; flex: none; }
+    .works button { white-space: nowrap; }
+    body .receipt .works button:hover, body .receipt .works button:focus-visible,
+    body .receipt .works button.peek, body .receipt .works button.peek * { font-weight: 400; }
+    body.active .receipt .works button.on, body.active .receipt .works button.on * { font-weight: 400; }
+    .br-btn { display: inline-flex; align-items: baseline; gap: 1px; }
+    .br-btn .br { display: inline-block; transform-origin: center; }
+    body.br-go .br-btn .br { animation: brTurn 2.6s cubic-bezier(.45,0,.25,1) infinite; }
+    body.br-go .br-btn .br:last-child { animation-name: brTurn2; }
+    @keyframes brTurn { 0% { transform: rotateY(0); } 30.8%,100% { transform: rotateY(360deg); } }
+    @keyframes brTurn2 { 0%,11.5% { transform: rotateY(0); } 42.3%,100% { transform: rotateY(360deg); } }
+    .br-btn .lbl { display: inline-block; vertical-align: top; position: relative; overflow: hidden; white-space: nowrap; transition: width .38s cubic-bezier(.2,.7,.2,1); }
+    .br-btn .lbl > span {
+      display: block; position: relative;
+      background: linear-gradient(100deg,var(--ink) 38%,#c4c4c4 50%,var(--ink) 62%) 100% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      transition: transform .38s cubic-bezier(.2,.7,.2,1), opacity .38s cubic-bezier(.2,.7,.2,1);
+    }
+    .br-btn .lbl > span.in { position: absolute; top: 0; right: 0; transform: translateY(100%); opacity: 0; }
+    .br-btn .lbl > span.going { transform: translateY(-100%); opacity: 0; }
+    .br-btn .lbl > span.in.now { transform: none; opacity: 1; }
+    body.br-go .br-btn .lbl > span { animation: lblShine 2.6s linear infinite; }
+    @keyframes lblShine { 0% { background-position: 100% 0; } 42.3%,100% { background-position: 0 0; } }
+    body.br-go .br-btn:hover .br, body.br-go .br-btn:focus-visible .br,
+    body.br-go .br-btn.on .br, body.br-go .br-btn:hover .lbl > span,
+    body.br-go .br-btn:focus-visible .lbl > span, body.br-go .br-btn.on .lbl > span { animation: none; }
+
+    /* Expandable About, Contact and selected-project receipt panels. */
+    .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .42s cubic-bezier(.2,.7,.2,1); }
+    .panel-wrap.open { grid-template-rows: 1fr; }
+    .panel-wrap.closing { transition-duration: .22s; transition-timing-function: ease-in; }
+    .panel-inner { min-height: 0; overflow: hidden; }
+    .panel-slide { transform: translateY(-100%); transition: transform .42s cubic-bezier(.2,.7,.2,1); }
+    .panel-wrap.open .panel-slide { transform: none; }
+    .panel-wrap.closing .panel-slide { transition-duration: .22s; transition-timing-function: ease-in; }
+    .panel { margin-top: 1px; font-weight: 300; line-height: calc(14px * 16.5 / 13); text-transform: none; }
+    .panel p { margin: 0; }
+    .panel .grp + .grp, .panel p + .grp, .panel p + p { margin-top: calc(14px * 16.5 / 13); }
+    .panel .eyebrow { color: var(--muted); text-transform: uppercase; }
+    .panel a { color: var(--accent); }
+    .panel.para .jl { display: block; white-space: nowrap; text-align: justify; text-align-last: justify; }
+    .panel.para .jl:last-child { text-align-last: left; }
+    #panelWrap .r1, #projWrap .r2 { margin: 5.85px 0 4.1px; }
+    .meta { margin: 0; font-size: 14px; line-height: calc(14px * 16.5 / 13); }
+    .meta .line { align-items: flex-start; }
+    .meta .line > span:first-child { flex: none; }
+    .meta .line > span:last-child { max-width: calc(var(--receipt-width) - 76px); white-space: normal; text-align: right; }
+    .meta a { color: var(--accent); }
+    .checkout { margin-top: 41px; }
+
+    /* Linear academic research pages. The restrained rules and mono typography
+       echo the reference; figures can be inserted between any section blocks. */
+    #main { position: relative; min-width: 0; }
+    .stage { position: relative; display: block; margin: 20px 28px 100px var(--stage-left); max-width: 1020px; }
+    .research-page { max-width: 940px; animation: pageIn .42s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(9px); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    .research-head { padding: 1px 0 19px; border-bottom: 1px solid #ddd; }
+    .research-eyebrow { display: flex; justify-content: space-between; gap: 20px; color: #777; font-size: 11px; line-height: 1.5; text-transform: uppercase; }
+    .research-eyebrow span:last-child { text-align: right; }
+    .research-head h1 { max-width: 900px; margin: 22px 0 15px; font-size: clamp(25px,3vw,39px); line-height: 1.12; font-weight: 300; letter-spacing: -.035em; text-transform: uppercase; }
+    .research-overview { max-width: 780px; margin: 0; font-size: 13px; line-height: 1.72; font-weight: 300; text-transform: none; }
+    .research-context { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 15px; color: #777; font-size: 11px; line-height: 1.5; text-transform: uppercase; }
+    .research-section { margin-top: 29px; }
+    .research-section h2 { margin: 0 0 11px; padding-bottom: 7px; border-bottom: 1px dashed #aaa; color: #555; font-size: 12px; line-height: 1.4; font-weight: 400; text-transform: uppercase; }
+    .research-section p, .research-section li { max-width: 820px; color: #222; font-size: 13px; line-height: 1.68; font-weight: 300; text-transform: none; }
+    .research-section p { margin: 0 0 10px; }
+    .research-section ul { margin: 0; padding-left: 18px; }
+    .research-section li { padding: 0 0 8px 2px; }
+    .research-figure { max-width: 900px; margin: 20px 0 24px; }
+    .research-figure img { display: block; max-width: 100%; max-height: 78vh; object-fit: contain; object-position: left top; }
+    .research-figure figcaption { margin-top: 8px; color: #777; font-size: 11px; line-height: 1.5; }
+    .research-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 20px 28px; margin: 24px 0 4px; }
+    .research-metric strong { display: block; font-size: clamp(22px,2.5vw,34px); line-height: 1.08; font-weight: 300; letter-spacing: -.035em; }
+    .research-metric span { display: block; max-width: 190px; margin-top: 6px; color: #777; font-size: 11px; line-height: 1.45; text-transform: uppercase; }
+    .research-citation { max-width: 850px; color: #555 !important; font-size: 12px !important; line-height: 1.6 !important; }
+    .research-citation a { color: var(--accent); }
+    .research-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 38px; padding-top: 10px; border-top: 1px solid #ddd; color: #888; font-size: 11px; text-transform: uppercase; }
+    .research-end a { color: var(--accent); }
+    .research-nav { display: flex; justify-content: space-between; gap: 18px; margin-top: 25px; text-transform: uppercase; font-size: 11px; }
+    .research-nav button { color: var(--accent); }
+
+    /* The Academic & Professional Record takes the role of the original Type
+       Library: a full-width catalogue beneath the persistent header. */
+    body.lib .receipt { position: relative; top: auto; left: auto; margin: 16px 0 0 20px; }
+    body.lib .rc-top > .heading, body.lib .rc-top > #works, body.lib .rc-top > .works-rule,
+    body.lib .receipt > :not(.rc-top) { display: none; }
+    .index-page { position: relative; margin: 92px 20px 120px; padding-bottom: 100px; }
+    .index-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 11px; border-bottom: 1px solid #ddd; text-transform: uppercase; }
+    .index-head h1 { margin: 0; font-size: clamp(24px,3vw,40px); line-height: 1.1; font-weight: 300; letter-spacing: -.04em; }
+    .index-head > span { color: #777; font-size: 11px; }
+    .index-section { margin-top: 31px; }
+    .index-section h2 { margin: 0 0 8px; padding-bottom: 7px; border-bottom: 1px dashed #aaa; color: #555; font-size: 12px; font-weight: 400; text-transform: uppercase; }
+    .index-subheading { margin: 17px 0 5px; color: #777; font-size: 11px; font-weight: 400; text-transform: uppercase; }
+    .publication-section .index-subheading:first-of-type { margin-top: 13px; }
+    .index-section > .index-row:last-child { border-bottom: 0; }
+    .index-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 20px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .index-date { color: #777; font-size: 11px; line-height: 1.5; text-transform: uppercase; }
+    .index-title { font-size: 13px; line-height: 1.5; font-weight: 300; text-transform: uppercase; }
+    .index-detail { max-width: 900px; margin: 4px 0 0; color: #444; font-size: 12px; line-height: 1.6; font-weight: 300; text-transform: none; }
+    .index-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 5px; color: var(--accent); font-size: 11px; text-transform: uppercase; }
+    .skills-line { max-width: 1000px; margin: 0 0 8px; color: #444; font-size: 12px; line-height: 1.65; font-weight: 300; text-transform: none; }
+    .skills-line strong { color: #111; font-size: 11px; font-weight: 400; text-transform: uppercase; }
+    .record-in { animation: recordIn .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes recordIn { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    .transition-ghost { pointer-events: none !important; }
+    body.lib .transition-ghost > :not(.rc-top) { display: block; }
+    body.lib .transition-ghost .rc-top > .heading,
+    body.lib .transition-ghost .rc-top > #works,
+    body.lib .transition-ghost .rc-top > .works-rule { display: block; }
+
+    /* The opening list preview and idle nudge follow the reference behavior. */
+    .intro-peek {
+      position: fixed; left: var(--fx,278px); top: 0; width: clamp(220px,24vw,360px);
+      min-height: 118px; padding: 14px 16px; z-index: 4; pointer-events: none;
+      background: var(--paper); border: 1px solid #e8e8e8;
+      transform: translateY(var(--fy,0)); transition: opacity .35s cubic-bezier(.4,0,.2,1);
+    }
+    .intro-peek.out { opacity: 0; }
+    .intro-peek .peek-no { color: #777; font-size: 11px; }
+    .intro-peek .peek-title { margin-top: 8px; font-size: 16px; line-height: 1.2; text-transform: uppercase; }
+    .intro-peek .peek-sub { margin-top: 7px; color: #666; font-size: 11px; line-height: 1.45; text-transform: none; }
+    @property --swell { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    .receipt .nudge, .receipt .nudge * { -webkit-text-stroke: var(--swell) currentColor; }
+    .receipt .nudge { animation: nudge .5s ease-in-out infinite alternate; }
+    @keyframes nudge { from { --swell: 0px; } to { --swell: .8px; } }
+
+    /* Visitor receipt: the same clipped feed, canvas ink and compact actions as the reference. */
+    #printModal { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; background: var(--paper); }
+    .pm-printer { position: relative; display: block; }
+    .pm-feed { max-height: min(76vh,760px); overflow: hidden; }
+    .pm-slip { position: relative; width: 216.67px; }
+    .pm-slip img { display: block; width: 216.67px; height: auto; }
+    #pmInk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .pm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; text-transform: uppercase; transition: opacity .3s; }
+    #printModal.feeding .pm-actions { opacity: 0; pointer-events: none; }
+    .pm-actions button:hover, .pm-actions button:focus-visible { font-weight: 400; }
+
+    @media (max-width: 760px) {
+      :root { --receipt-width: auto; --stage-left: 0px; }
+      body { display: flex; flex-direction: column; padding-top: var(--rc-h,0px); }
+      .receipt, body.lib .receipt { display: contents; }
+      .rc-top { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 6; padding: 14px 18px 0; background: var(--paper); }
+      .receipt > :not(.rc-top) { order: 1; margin-left: 18px; margin-right: 18px; }
+      .receipt .top-links { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 12px; row-gap: 0; }
+      .receipt .top-links .line { width: auto; }
+      .works { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }
+      .works .line { justify-content: flex-start; gap: 7px; white-space: normal; }
+      .works .line span:last-child { white-space: normal; }
+      .r1, .r2 { margin: 5px 0; }
+      .panel { max-width: 680px; }
+      .meta .line > span:last-child { max-width: 62%; }
+      .checkout { margin-top: 12px; margin-bottom: 8px; align-self: flex-start; }
+      #main { width: 100%; }
+      .stage { margin: 18px 18px 64px; max-width: none; }
+      .research-head h1 { font-size: clamp(25px,8vw,38px); }
+      .research-head { padding-bottom: 17px; }
+      .research-section { margin-top: 24px; }
+      .research-metrics { gap: 17px 20px; }
+      .research-context { gap: 6px 14px; }
+      body.lib .rc-top { position: fixed; }
+      .index-page { margin: 20px 18px 70px; }
+      .index-row { grid-template-columns: 88px minmax(0,1fr); gap: 12px; }
+      .intro-peek { left: 50%; top: auto; bottom: 25px; width: 82vw; transform: translateX(-50%); }
+      .pm-actions { gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .panel-wrap, .panel-slide { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="receipt" aria-label="Portfolio navigation">
+    <div class="rc-top">
+      <p><button class="line name" type="button" data-go="home">Adarsh Gupta</button></p>
+      <p class="line role">Researcher / Engineer</p>
+      <nav class="top-links" aria-label="Main navigation">
+        <button type="button" class="line" data-go="contact">(Contact)</button>
+        <button type="button" class="line" data-go="about">(About)</button>
+        <a class="line" href="assets/Adarsh_Gupta_CV.pdf" target="_blank" rel="noopener">(CV)</a>
+        <button type="button" class="line br-btn" data-go="record" id="bIndex" aria-expanded="false"><span class="br">(</span><span class="lbl"><span>Academic Record</span></span><span class="br">)</span></button>
+      </nav>
+      <div class="rule r1"></div>
+      <div id="panelWrap" class="panel-wrap"><div class="panel-inner"><div class="panel-slide"><div class="panel" id="panel"></div><div class="rule r1"></div></div></div></div>
+      <p class="line heading split"><span>Selected</span><span>Research</span></p>
+      <ol class="works" id="works" aria-label="Selected research projects"></ol>
+      <div class="rule r2 works-rule"></div>
+    </div>
+    <div id="projWrap" class="panel-wrap"><div class="panel-inner"><div class="panel-slide"><div class="panel para" id="projPanel"></div><div class="rule r2"></div></div></div></div>
+    <p class="meta" id="meta" hidden>
+      <span class="line"><span>Area:</span><span id="mType"></span></span>
+      <span class="line"><span>With:</span><span id="mContext"></span></span>
+      <span class="line"><span>Period:</span><span id="mPeriod"></span></span>
+    </p>
+    <div class="rule r3" id="metaRule" hidden></div>
+    <button class="line checkout" type="button" id="bPrint">(Visitor Receipt)</button>
+  </section>
+
+  <main id="main" aria-live="polite"></main>
+
+  <div id="printModal" role="dialog" aria-modal="true" aria-label="Portfolio visit receipt" hidden>
+    <div class="pm-printer">
+      <div class="pm-feed"><div class="pm-slip" id="pmSlip"><img id="pmImg" alt="Visitor receipt listing the research projects explored"><canvas id="pmInk" aria-hidden="true"></canvas></div></div>
+    </div>
+    <div class="pm-actions">
+      <button type="button" data-pm="share">(Share)</button>
+      <button type="button" data-pm="save">(Save)</button>
+      <button type="button" data-pm="shuffle">(Shuffle)</button>
+      <button type="button" data-pm="close">(Close)</button>
+    </div>
+  </div>
+
+  <script>
+    const SITE = {
+      name: "Adarsh Gupta",
+      role: "Researcher / Engineer",
+      email: "iamadarshgupta8@gmail.com",
+      phone: "+91-96509-46587",
+      github: "https://github.com/CoolSunflower",
+      scholarUrl: "", // Add your public Google Scholar citations URL here.
+      scholar: "",
+      about: "I work on persistent spatial representations for robotics, dynamic and uncertainty-aware SLAM, geometric and semantic 3D mapping, and language-grounded spatial and temporal reasoning. My broader goal is to develop methods that let robots continually update representations of evolving environments and use them for adaptive, long-horizon embodied tasks.",
+      interests: [
+        "Persistent Spatial Representations for Robotics",
+        "Dynamic and Uncertainty-Aware SLAM",
+        "Geometric and Semantic 3D Mapping",
+        "Language-Grounded Spatial and Temporal Reasoning",
+        "Adaptive Planning for Long-Horizon Embodied Tasks"
+      ]
+    };
+
+    const PROJECTS = [{"no":"01","id":"mmg-slam","title":"MMG-SLAM","area":"Multimodal visual SLAM · 3D Gaussian mapping","period":"Jul–Nov 2025","context":"Bachelor’s Thesis I · Multimedia Lab, IIT Guwahati","status":"ICPR 2026 · Peer-reviewed conference paper","summary":"A multimodal 3D Gaussian SLAM framework for dynamic environments, integrating dense visual tracking, inertial motion priors, uncertainty-aware mapping and MambaVision loop closure.","about":"MMG-SLAM combines DROID-based dense visual tracking, continuous IMU velocity propagation and uncertainty-aware Gaussian mapping, with MambaVision global descriptors for loop closure.","people":"Supervisor: Dr. Arijit Sur · Co-authors: Ashok Bandyopadhyay*, U. P. Rajeev (*equal contribution)","links":[{"label":"ICPR 2026 paper","url":"https://doi.org/10.1007/978-3-032-31452-9_29"},{"label":"Thesis record","url":"https://doi.org/10.13140/RG.2.2.22787.87843"}],"sections":[{"heading":"Technical contributions","paragraphs":["The work developed a multimodal 3D Gaussian SLAM framework for dynamic environments."],"bullets":["Led the integration of DROID-based dense visual tracking, continuous IMU velocity propagation and uncertainty-aware Gaussian mapping.","Designed a decoupled inertial-motion prior with probabilistic drift damping for pose initialization in Gaussian SLAM, avoiding unstable coupling of inertial residuals into dense bundle adjustment.","Identified a spurious depth–uncertainty correlation in learned uncertainty estimation that suppressed distant static geometry. Introduced an adaptive correlation-based penalty to regularize high uncertainty in far-field pixels while preserving sensitivity to genuinely dynamic regions.","Introduced FAISS-accelerated retrieval of MambaVision global descriptors as a scalable alternative to exhaustive pairwise loop-closure search."]},{"heading":"Evaluation and results","paragraphs":["Across VIODE sequences, MMG-SLAM reduced average ATE RMSE and improved PSNR relative to WildGS-SLAM. The accelerated retrieval maintained or improved loop recall while reducing mean retrieval latency per keyframe."],"bullets":[]}],"metrics":[["17.8%","lower average ATE RMSE relative to WildGS-SLAM"],["8.3%","higher PSNR relative to WildGS-SLAM"],["3.7×","loop-closure retrieval speedup"],["160.35 → 43.37 ms","mean retrieval latency per keyframe"]],"citation":"Ashok Bandyopadhyay*, Adarsh Gupta*, Arijit Sur, and U. P. Rajeev (2026). “MMG-SLAM: Multimodal Visual SLAM with MambaVision Loops and Gaussian Splatting.” Proceedings of ICPR 2026, Lecture Notes in Computer Science, vol. 16822, pp. 434–449. Springer. *Equal contribution."},{"no":"02","id":"privacy-slam","listTitle":"Privacy-Preserving SLAM","title":"Privacy-Preserving Multimodal Gaussian SLAM","area":"Uncertainty-aware SLAM · Privacy-preserving mapping","period":"Jan–May 2026","context":"Bachelor’s Thesis II · Multimedia Lab, IIT Guwahati","status":"Bachelor’s thesis research","summary":"A multimodal Gaussian SLAM system combining cycle-aware uncertainty refinement, zero-shot Mamba re-ranking and targeted removal of sensitive 3D geometry before map export.","about":"This thesis extended multimodal Gaussian SLAM with zero-shot loop-closure re-ranking, a cycle-aware mechanism for recovering geometry after occlusion, and a privacy-preserving map-export pipeline.","people":"Supervisor: Dr. Arijit Sur, Head of Multimedia Lab, IIT Guwahati","links":[{"label":"Thesis record","url":"https://doi.org/10.13140/RG.2.2.17488.47368"}],"sections":[{"heading":"Zero-shot loop-closure re-ranking","paragraphs":["Developed a zero-shot re-ranking mechanism using localized features extracted from MambaVision self-attention Value representations, combined with attention-entropy-based keypoint selection."],"bullets":["Compared with EffoVPR (ICLR 2025), the approach achieved 97% of its mean average precision gains while reducing query-latency overhead by 18%."]},{"heading":"Cycle-aware uncertainty refinement","paragraphs":["Identified a self-reinforcing gradient-starvation failure in uncertainty-weighted dynamic SLAM: temporary occlusions could permanently suppress static geometry from mapping updates."],"bullets":["Introduced cycle-aware uncertainty refinement combining a mapping-weight floor with EMA-based trend modulation to restore gradient flow and accelerate geometric recovery.","The integrated system achieved an average ATE RMSE of 1.46 cm on TUM RGB-D dynamic sequences and reduced ADVIO ATE RMSE from 0.30 m to 0.24 m."]},{"heading":"Privacy-preserving map export","paragraphs":["Designed a privacy-preserving Gaussian mapping pipeline combining online semantic detection and uncertainty-based suppression with targeted 3D Gaussian excision before map export, while preserving baseline trajectory accuracies."],"bullets":[]}],"metrics":[["97%","of EffoVPR’s mean average precision gains"],["18%","lower query-latency overhead"],["1.46 cm","average ATE RMSE on TUM RGB-D dynamic sequences"],["20%","lower ADVIO ATE RMSE (0.30 m to 0.24 m)"],["0","face-detection rate on BONN Dynamic"],["0.05","face-detection rate on TUM RGB-D"]],"citation":"Bachelor’s thesis research, Multimedia Lab, Department of Computer Science and Engineering, IIT Guwahati. Thesis record: 10.13140/RG.2.2.17488.47368."},{"no":"03","id":"st-graph","listTitle":"Spatiotemporal Graph Learning","title":"Attention-Based Spatiotemporal Graph Models","area":"Physics-informed graph learning · Structural dynamics","period":"Dec 2024–Mar 2026","context":"Acoustic Sensing and Imaging Lab · UiT The Arctic University of Norway","status":"Japanese Journal of Applied Physics · Published","summary":"A physics-informed graph neural network for reconstructing full-field structural acceleration from sparse sensor measurements.","about":"The framework encodes structural connectivity and dynamic properties in a graph, then combines spatial graph attention and temporal modeling to reconstruct responses at unobserved nodes.","people":"Research with Dr. Anowarul Habib · Journal co-author: Shahrul Kadri Ayop · Conference co-authors: Shahrul Kadri Ayop and Shivam Ojha","links":[{"label":"Journal article","url":"https://doi.org/10.35848/1347-4065/ae50eb"}],"sections":[{"heading":"Physics-informed graph representation","paragraphs":["Developed a physics-informed graph neural network to reconstruct full-field structural acceleration from sparse sensor measurements."],"bullets":["Encoded structural connectivity, modal participation, effective stiffness and mass, and dynamic coupling through 34-dimensional node features and 17-dimensional edge features."]},{"heading":"Spatiotemporal architecture","paragraphs":["Designed a spatiotemporal architecture integrating graph-attention spatial encoding, bidirectional-GRU temporal modelling, asymmetric cross-attention to propagate information from observed to unobserved nodes, and temporal-convolutional decoding."],"bullets":[]},{"heading":"Evaluation","paragraphs":["Evaluated on the IASC–ASCE benchmark at 50% sensor coverage. The model outperformed spatial interpolation, temporal-only BiGRU and geometry-only GAT baselines."],"bullets":["Test-split Pearson correlation on unobserved nodes: ρ = 0.73."]}],"metrics":[["34D","node features"],["17D","edge features"],["50%","sensor coverage"],["ρ = 0.73","test Pearson correlation on unobserved nodes"]],"citation":"Adarsh Gupta, Shahrul Kadri Ayop, and Anowarul Habib (2026). “Attention-Based Spatiotemporal Graph Models for Full-Field Acceleration Reconstruction.” Japanese Journal of Applied Physics, 65, 068003. DOI: 10.35848/1347-4065/ae50eb."},{"no":"04","id":"digital-twin","listTitle":"Digital Twin Graph Surrogates","title":"Digital Twin-Supervised Graph Surrogates","area":"Scientific machine learning · Structural dynamics","period":"Dec 2024–Mar 2026","context":"Acoustic Sensing and Imaging Lab · UiT The Arctic University of Norway","status":"Mechanical Systems and Signal Processing · Third-round review","summary":"A graph surrogate trained with full-field finite-element simulations to reconstruct structural dynamics from sparse observations.","about":"Extended the physics-informed graph framework into a Digital Twin-supervised surrogate, using high-fidelity finite-element simulations as full-field supervision during offline training across simulated damage scenarios.","people":"Research with Dr. Anowarul Habib · Co-author: Shahrul Kadri Ayop","links":[],"sections":[{"heading":"Training framework","paragraphs":["Extended the framework into a Digital Twin-supervised graph surrogate, using high-fidelity finite-element simulations as full-field supervision during offline training across seven simulated damage scenarios."],"bullets":["The trained surrogate reconstructs structural dynamics from sparse observations."]},{"heading":"Evaluation and scalability","paragraphs":["Among the evaluated baselines, the model achieved the highest frequency-domain and time-domain correlation coefficients. It also delivered faster inference than high-fidelity FEM and scaled to structures with up to 1,500 nodes."],"bullets":[]},{"heading":"Manuscript status","paragraphs":["“Learning Full-Field System Dynamics via Digital Twin Supervised Graph Models” is under third-round review at Mechanical Systems and Signal Processing (Q1, as listed in the CV)."],"bullets":[]}],"metrics":[["7","simulated damage scenarios"],["0.84","frequency-domain correlation"],["0.76","time-domain correlation"],["8.9×","faster inference than high-fidelity FEM"],["1,500","nodes at demonstrated scale"]],"citation":"Adarsh Gupta, Shahrul Kadri Ayop, and Anowarul Habib. “Learning Full-Field System Dynamics via Digital Twin Supervised Graph Models.” Mechanical Systems and Signal Processing. Under third-round review."},{"no":"05","id":"multiomics","listTitle":"Multi-Omics Cancer Prognosis","title":"Multi-Omics Cancer Prognosis and Cross-Population Generalization","area":"Biomedical machine learning · Survival prediction","period":"Aug 2025–Jul 2026","context":"Research collaboration · Cui Lab, UTHSC and IIT Guwahati","status":"Collaborative research · Evaluation study","summary":"A TCGA-based multi-omics evaluation framework studying cross-population generalization across cancer types, cohorts, survival endpoints and omics combinations.","about":"Built a TCGA-based evaluation framework spanning multiple cancer types, ancestry-defined cohorts, four survival endpoints, 1–5-year prediction horizons, and all 11 combinations of two to four omics modalities.","people":"Collaborators: Dr. Yan Cui (Cui Lab, University of Tennessee Health Science Center) and Dr. Teena Sharma (IIT Guwahati)","links":[],"sections":[{"heading":"Evaluation design","paragraphs":["Harmonized cohorts and filtered evaluation tasks by minimum class counts. The framework covered European American, African American, Asian American and Native American cohorts, four survival endpoints and 1–5-year prediction horizons."],"bullets":["Evaluated all 11 combinations of two to four omics modalities across multiple cancer types."]},{"heading":"Methods and experiments","paragraphs":["Systematically benchmarked ANOVA feature selection, PCA, and linear/nonlinear autoencoders using 100 and 200 features per modality."],"bullets":["Compared mixture learning, independent-cohort models, naive transfer, and source-pretrained / target-fine-tuned transfer.","Executed experiments using SLURM on UTHSC’s ISAAC HPC facility."]},{"heading":"Findings","paragraphs":["Identified a coverage–performance trade-off in multimodal integration. At 100 features per modality, viable Black-cohort tasks decreased as more omics modalities were combined."],"bullets":["Viable Black-cohort tasks decreased from 955 with two omics modalities to 183 with four.","The ANOVA mixture baseline achieved a mean AUROC of 0.755, while PCA and autoencoder variants yielded near-chance AUROCs.","Transfer learning did not significantly outperform the baseline on selected four-omics Black and Native American tasks."]}],"metrics":[["11","combinations of two to four omics modalities"],["4","ancestry-defined cohorts"],["4","survival endpoints"],["955 → 183","viable Black-cohort tasks (two vs. four omics, 100 features/modality)"],["0.755","mean AUROC for ANOVA mixture baseline"]],"citation":"Collaborative research with Dr. Yan Cui (Cui Lab, University of Tennessee Health Science Center) and Dr. Teena Sharma, IIT Guwahati. Evaluation based on TCGA cohorts."}];
+
+    const EDUCATION = [{"date":"Sep 2022–Jul 2026","title":"B.Tech. in Computer Science and Engineering · Indian Institute of Technology Guwahati","detail":"Minor in Data Science and Artificial Intelligence. CGPA: 9.39/10.0 · Minor CGPA: 9.50/10.0."}];
+    const JOURNAL_ARTICLES = [{"date":"2026","title":"Attention-Based Spatiotemporal Graph Models for Full-Field Acceleration Reconstruction","detail":"Adarsh Gupta, Shahrul Kadri Ayop, and Anowarul Habib. Japanese Journal of Applied Physics, 65, 068003.","links":[{"label":"DOI","url":"https://doi.org/10.35848/1347-4065/ae50eb"}]}];
+    const JOURNAL_UNDER_REVIEW = [{"date":"Under review","title":"Learning Full-Field System Dynamics via Digital Twin Supervised Graph Models","detail":"Adarsh Gupta, Shahrul Kadri Ayop, and Anowarul Habib. Mechanical Systems and Signal Processing. Under third-round review.","links":[]}];
+    const PROCEEDINGS = [{"date":"2026","title":"MMG-SLAM: Multimodal Visual SLAM with MambaVision Loops and Gaussian Splatting","detail":"Ashok Bandyopadhyay*, Adarsh Gupta*, Arijit Sur, and U. P. Rajeev. Proceedings of the 28th International Conference on Pattern Recognition (ICPR 2026), Lecture Notes in Computer Science, vol. 16822, pp. 434–449. Springer. *Equal contribution.","links":[{"label":"DOI","url":"https://doi.org/10.1007/978-3-032-31452-9_29"}]},{"date":"2025","title":"Attention-Driven Spatio-Temporal Graph Networks for Full-Field Acceleration Prediction","detail":"Adarsh Gupta, Shivam Ojha, Shahrul Kadri Ayop, and Anowarul Habib. Proceedings of the 46th Symposium on Ultrasonic Electronics (USE 2025), paper 2P2-8. DOI as listed in CV: 10.24492/use.46.0 2P2-8.","links":[]},{"date":"2025","title":"SANGAM: SystemVerilog Assertion Generation via Monte Carlo Tree Self-Refine","detail":"Adarsh Gupta*, B. Mali*, and C. Karfa. Proceedings of the 2025 IEEE 1st International Conference on LLM-Aided Design (ICLAD). *Equal contribution.","links":[{"label":"DOI","url":"https://doi.org/10.1109/ICLAD65226.2025.00024"}]},{"date":"2024","title":"Stacked Ensemble of Fine-Tuned CNNs for Knee Osteoarthritis Severity Grading","detail":"Adarsh Gupta, J. Kaur, T. Doshi, Teena Sharma, N. K. Verma, and S. Vasikarla. Accepted and presented at the IEEE 15th Annual Ubiquitous Computing, Electronics & Mobile Communication Conference (UEMCON 2024). Preprint: arXiv:2511.22143.","links":[{"label":"arXiv preprint","url":"https://arxiv.org/abs/2511.22143"}]}];
+    const PRESENTATIONS = [{"date":"2025","title":"STSR-Net: Spatio-Temporal Graph Neural Network for Full-Field Structural Response Prediction","detail":"Adarsh Gupta, Shivam Ojha, Shahrul Kadri Ayop, and Anowarul Habib. ASME 52nd Annual Review of Progress in Quantitative Nondestructive Evaluation (QNDE 2025), Montreal, Canada.","links":[]}];
+    const RESEARCH_EXPERIENCES = [{"date":"Jul–Nov 2025; Jan–May 2026","title":"Bachelor’s Thesis Research · Multimedia Lab, Department of CSE, IIT Guwahati","detail":"Supervisor: Dr. Arijit Sur, Head of Multimedia Lab. Two thesis projects: multimodal visual SLAM for dynamic environments (2025), followed by privacy-preserving multimodal Gaussian SLAM (2026). See Selected Research for the individual contributions and results."},{"date":"Dec 2024–Mar 2026","title":"Research Intern · Acoustic Sensing and Imaging Lab, UiT The Arctic University of Norway","detail":"With Dr. Anowarul Habib, PI and Group Leader. Research directions: physics-informed spatiotemporal graph learning (published in the Japanese Journal of Applied Physics) and Digital Twin-supervised graph surrogates (under third-round journal review)."},{"date":"Dec 2023–Aug 2025","title":"Research Assistant · Biomedical Data Inequality and Cancer-Survival Prediction","detail":"Under Dr. Teena Sharma, Assistant Professor, IIT Guwahati. Investigated cross-population generalization in TCGA-based cancer-survival prediction under biomedical data inequality, evaluating supervised and deep transfer learning, domain adaptation, feature selection and Transformer-based tabular models. Conducted computational experiments using SLURM on PARAM Kamrupa."},{"date":"Aug 2025–Jul 2026","title":"Research Assistant · Multi-Omics Cancer Prognosis and Cross-Population Generalization","detail":"Collaboration with Dr. Yan Cui (Cui Lab, University of Tennessee Health Science Center) and Dr. Teena Sharma (IIT Guwahati). Built and benchmarked a TCGA-based multimodal evaluation framework spanning cancer types, ancestry-defined cohorts, survival endpoints and omics combinations; experiments ran on UTHSC’s ISAAC HPC facility. See Selected Research for methods and findings."},{"date":"Sep 2024–Jun 2025","title":"Research Project · SANGAM, AVS Lab, IIT Guwahati","detail":"Research with Dr. C. Karfa. Independently designed and implemented an LLM-guided framework for automated SystemVerilog assertion generation from technical specifications, integrating multi-stage specification analysis with Monte Carlo Tree Self-Refine search. Published at IEEE ICLAD 2025."}];
+    const INDUSTRY_EXPERIENCES = [{"date":"Jun 2026–Present","title":"Software Engineer I · Uber, Autonomous Mobility and Delivery Team","detail":"Built a Cadence-based autonomous-vehicle fleet simulation engine for rider-trip and repositioning workflows, reducing vehicle setup from 7–11 manual steps across three platforms to two API calls and supporting 250+ simulation runs per day. Improved reliability with restart recovery, automated vehicle cleanup, parallel execution and run-state tracking. Built AMD LaunchPad (Go, React) to manage 100+ AV launch configurations across 29 namespaces, with searchable discovery, configuration tracking and AI-agent access."},{"date":"May–Jul 2025","title":"Software Engineering Intern · Uber","detail":"Designed a scalable concurrent data-retrieval system for a fleet-partner performance dashboard, accelerating queries over 70K+ rows (45 MB) by 27×. Delivered a “Force End Job” feature with a new gRPC endpoint and Kafka-based auditing, reducing on-call engineer workload by 30%."},{"date":"May–Jul 2024","title":"UberSTAR Software Engineering Intern · Uber","detail":"Reduced new-program launch time from 14 to 7 days by onboarding HCV (Shuttle) and B2B workflows to an internal platform. Implemented a hybrid driver/rider check-in flow and resolved HCV simulation-framework issues, improving test reliability and enabling broader cross-team adoption."},{"date":"Aug 2025–Mar 2026","title":"AI & Full-Stack Engineer · Stryker (project)","detail":"Replaced a third-party social-listening platform with an in-house multilingual system, reducing annual platform costs by 89%. Engineered an NLP pipeline spanning language detection, neural machine translation across 23 languages, AST-based classification of 200+ sub-brands, and an SBERT–SVM relevance classifier (AUC–ROC: 0.97; recall: 0.99), exported to ONNX. Integrated Node.js/Express worker pools and webhook queues with a Python/Flask translation service; containerized and deployed using Docker, Azure App Service and Cosmos DB."}];
+    const TECHNICAL_PROJECTS = [{"date":"Nov–Dec 2024","title":"Lunar Elemental Composition Super-Resolution · InterIIT","detail":"Reconstructed eight-element lunar abundance maps from sparse Chandrayaan-2 CLASS X-ray fluorescence observations, transforming 12.5 × 100 km observation footprints into an approximately 2 × 2 km spatial grid across 64 lunar regions through semi-supervised spatial inference. Designed a physics-constrained Lagrangian optimization framework and a hybrid GATv2–CNN; developed overlapping-subgraph training and incremental updates for newly available observations."},{"date":"Aug 2024","title":"Drone Controller","detail":"Implemented a tri-mode communication system for autonomous drones, separating real-time control, concurrent telemetry and QUIC-based image/video transfer. Built a multithreaded TCP server for concurrent telemetry streams with timestamped diagnostic writes, alongside encrypted file transfer with integrity checks."},{"date":"Jan–May 2024","title":"ZoionNet · Low-Power Acoustic Wildlife Detection","detail":"Built an embedded acoustic-sensing system for wildlife monitoring, integrating a dual-state CNN classifier with 94.5% species-identification accuracy, real-time alerts and cloud-based long-term analysis for forest rangers. Designed to support wildlife monitoring and human–wildlife conflict mitigation."}];
+    const SERVICE = [{"date":"2026","title":"Teaching Assistant · DAO3021: Hardware-Aware Deep Learning, IIT Guwahati","detail":"Prepared quizzes and lecture slides on KV-cache optimization, regularization, distributed training and Transformers for B.Sc. (Honours) students in Data Science and Artificial Intelligence."},{"date":"2026","title":"Peer Reviewer · IEEE Conference on Medical Engineering and Science (CMES 2027)","detail":"Reviewed three submissions, contributing to technical peer review and research evaluation."},{"date":"2024–2025","title":"ML Module Head · Coding Club, IIT Guwahati","detail":"Led a 16-member team and organized Kaggle and introductory machine-learning workshops across events with a combined attendance exceeding 1,000."},{"date":"2024–2025","title":"Events Team Volunteer · TEDxIITGuwahati","detail":"Supported multiple events, including Meraki, a North Eastern handicrafts fair, the theme reveal and the main TEDxIITGuwahati event, attended by 100+ people."}];
+    const AWARDS = [{"date":"2024–2025","title":"Academic Excellence · IIT Guwahati","detail":"Institute Merit Scholarship and Branch Rank 1 of 125 (AY 2024–2025); Jadav Prasad Chaliha Award for Academic Excellence (2023)."},{"date":"2025","title":"Meesho DICE Challenge 2.0","detail":"Ranked among the top 50 teams out of 2,600+."},{"date":"2024","title":"IEEE ComSoc Student Competition · ZoionNet","detail":"Honorary Mention, placing in the top 16 globally."},{"date":"2024","title":"Harvard OpenDP Hackathon","detail":"World Rank 6 and recipient of the Outstanding Notebook Award."}];
+    const SKILLS = [["Robotics and 3D perception","Visual(-inertial) SLAM, dense visual tracking, 6-DoF state estimation, IMU pre-integration, sensor fusion, visual place recognition, loop closure, uncertainty-aware mapping, dynamic-scene handling, 3D Gaussian Splatting, MambaVision, FAISS."],["Machine learning and scientific modeling","PyTorch, TensorFlow, scikit-learn, CNNs, graph neural networks and graph attention, spatiotemporal learning, Transformers, computer vision, transfer learning, domain adaptation, autoencoders, numerical optimization, signal processing."],["Programming and systems","Python, C++, C, Go, JavaScript, SQL, Linux, Git, Docker, SLURM/HPC, OpenCV, OpenGL, SDL2, Kafka, gRPC, Redis, React, Node.js, Azure."],["Deep Learning Specialization · DeepLearning.AI","Neural Networks and Deep Learning; Improving Deep Neural Networks; Structuring Machine Learning Projects; Convolutional Neural Networks; Sequence Models."],["GAN Specialization · DeepLearning.AI","Build Basic GANs; Build Better GANs; Apply GANs."]];
+
+    const $ = id => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phoneQuery = window.matchMedia('(max-width: 760px)');
+    const isPhone = () => phoneQuery.matches;
+    let view = { kind: "home", id: null };
+    let introStopped = false, visitorTouched = false;
+    let viewed = new Set(readStore("ag-viewed", []));
+    const visitStart = readStore("ag-start", Date.now());
+    writeStore("ag-start", visitStart);
+    let stampChoice = 0;
+    const STAMPS = ["RESEARCH / EXPLORED", "NOTES / COLLECTED", "PAPERS / VISITED", "SPATIAL / REASONED", "IDEAS / IN MOTION"];
+
+    function readStore(key, fallback) { try { const v = sessionStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (_) { return fallback; } }
+    function writeStore(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
+    function projectById(id) { return PROJECTS.find(p => p.id === id); }
+    function currentProject() { return view.kind === "project" ? projectById(view.id) : null; }
+    function esc(value) { return String(value ?? "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+    function linkNode(label, url) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = label; return a; }
+    function navigate(path) {
+      if (path) { if (location.hash === "#" + path) render(); else location.hash = path; }
+      else if (location.hash) location.hash = "";
+      else render();
+    }
+    function stateFromHash() {
+      const path = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+      if (["about", "contact", "record", "index"].includes(path)) return { kind: path === "index" ? "record" : path, id: null };
+      if (path.startsWith("work/")) { const id = path.slice(5); if (projectById(id)) return { kind: "project", id }; }
+      return { kind: "home", id: null };
+    }
+
+    /* Receipt-style paragraph wrapping: monospaced lines are justified to the
+       column, while the final line remains left aligned, as in the reference. */
+    function wrapAt(text, n) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean), lines = [];
+      let line = "";
+      words.forEach(word => {
+        const candidate = line ? line + " " + word : word;
+        if (candidate.length <= n || !line) line = candidate;
+        else { lines.push(line); line = word; }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+    function paragraphNode(text, className = "para") {
+      const p = document.createElement("p"); p.className = className;
+      // Keep prose fitted to its own column. The original receipt wraps at a
+      // fixed character count; after widening this column we measure Supply's
+      // actual 14px monospaced glyph width instead of stretching 25-char lines.
+      const available = isPhone()
+        ? Math.max(180, innerWidth - 36)
+        : (document.querySelector(".receipt")?.getBoundingClientRect().width || 280);
+      const probe = document.createElement("span");
+      probe.textContent = "0".repeat(40);
+      probe.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;white-space:pre;font-family:var(--mono);font-size:14px;font-weight:300;letter-spacing:normal;text-transform:none;";
+      document.body.append(probe);
+      const charWidth = (probe.getBoundingClientRect().width / 40) || 8.4;
+      probe.remove();
+      const width = Math.max(25, Math.floor((available - 2) / charWidth));
+      wrapAt(text, width).forEach(line => { const span = document.createElement("span"); span.className = "jl"; span.textContent = line; p.append(span); });
+      return p;
+    }
+
+    function buildWorks() {
+      const list = $("works"); list.textContent = "";
+      PROJECTS.forEach(p => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.className = "line"; b.dataset.project = p.id;
+        const n = document.createElement("span"), title = document.createElement("span");
+        n.className = "n"; n.textContent = p.no; title.textContent = p.listTitle || p.title;
+        b.append(n, title); li.append(b); list.append(li);
+      });
+    }
+
+    function setPanel() {
+      const panel = $("panel"); panel.textContent = "";
+      if (view.kind === "about") {
+        panel.classList.add("para"); panel.append(paragraphNode(SITE.about));
+        const label = document.createElement("p"); label.className = "eyebrow"; label.textContent = "Research interests"; panel.append(label);
+        SITE.interests.forEach(item => { const row = document.createElement("p"); row.textContent = "— " + item; panel.append(row); });
+        const cv = document.createElement("p"); cv.append(linkNode("Open curriculum vitae ↗", "assets/Adarsh_Gupta_CV.pdf")); panel.append(cv);
+      } else if (view.kind === "contact") {
+        panel.classList.remove("para");
+        const rows = [
+          ["Email", "mailto:" + SITE.email, SITE.email],
+          ["GitHub", SITE.github, "github.com/CoolSunflower"],
+          ["Phone", "tel:" + SITE.phone.replace(/[^+\d]/g, ""), SITE.phone]
+        ];
+        rows.forEach(([label, url, value]) => { const p = document.createElement("p"); p.textContent = label + ": "; p.append(linkNode(value, url)); panel.append(p); });
+        if (SITE.scholarUrl) { const scholar = document.createElement("p"); scholar.textContent = "Google Scholar: "; scholar.append(linkNode("Open profile ↗", SITE.scholarUrl)); panel.append(scholar); }
+      } else panel.classList.remove("para");
+      showPanel($("panelWrap"), panel, view.kind === "about" || view.kind === "contact");
+
+      const project = currentProject(), pp = $("projPanel"); pp.textContent = "";
+      if (project) {
+        pp.classList.add("para"); pp.append(paragraphNode(project.summary));
+        if (project.people) { const c = document.createElement("p"); c.className = "grp"; c.textContent = project.people; pp.append(c); }
+        if (project.links?.length) {
+          const links = document.createElement("p"); links.className = "grp";
+          project.links.forEach((item, i) => { if (i) links.append(" · "); links.append(linkNode(item.label + " ↗", item.url)); }); pp.append(links);
+        }
+      } else pp.classList.remove("para");
+      showPanel($("projWrap"), pp, !!project);
+      $("meta").hidden = !project; $("metaRule").hidden = !project;
+      if (project) { $("mType").textContent = project.area; $("mContext").textContent = project.context; $("mPeriod").textContent = project.period; }
+    }
+
+    function showPanel(wrap, panel, open) {
+      const was = wrap.classList.contains("open");
+      if (was === open) {
+        if (open && !reduceMotion) panel.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+        return;
+      }
+      clearTimeout(wrap._timer);
+      if (open) { wrap.classList.remove("closing"); wrap.classList.add("open"); }
+      else {
+        wrap.classList.add("closing"); wrap.classList.remove("open");
+        wrap._timer = setTimeout(() => { wrap.classList.remove("closing"); panel.textContent = ""; }, reduceMotion ? 0 : 230);
+      }
+    }
+
+    function appendResearchSection(page, section, index) {
+      const block = document.createElement("section"); block.className = "research-section";
+      block.dataset.section = String(index + 1);
+      const heading = document.createElement("h2"); heading.textContent = section.heading; block.append(heading);
+      (section.paragraphs || []).forEach(text => { const p = document.createElement("p"); p.textContent = text; block.append(p); });
+      if (section.figure?.src) {
+        const figure = document.createElement("figure"); figure.className = "research-figure";
+        const img = document.createElement("img"); img.src = section.figure.src; img.alt = section.figure.alt || section.heading; img.loading = "lazy"; figure.append(img);
+        if (section.figure.caption) { const cap = document.createElement("figcaption"); cap.textContent = section.figure.caption; figure.append(cap); }
+        block.append(figure);
+      }
+      if (section.bullets?.length) {
+        const ul = document.createElement("ul");
+        section.bullets.forEach(text => { const li = document.createElement("li"); li.textContent = text; ul.append(li); });
+        block.append(ul);
+      }
+      page.append(block);
+    }
+
+    function createResearchPage(project) {
+      const article = document.createElement("article"); article.className = "research-page";
+      const head = document.createElement("header"); head.className = "research-head";
+      const eyebrow = document.createElement("div"); eyebrow.className = "research-eyebrow";
+      const left = document.createElement("span"); left.textContent = "Research / " + project.no;
+      const right = document.createElement("span"); right.textContent = project.status || "Selected research";
+      eyebrow.append(left, right);
+      const title = document.createElement("h1"); title.textContent = project.title;
+      const overview = document.createElement("p"); overview.className = "research-overview"; overview.textContent = project.about;
+      const context = document.createElement("div"); context.className = "research-context";
+      [project.area, project.context, project.period].filter(Boolean).forEach(value => { const span = document.createElement("span"); span.textContent = value; context.append(span); });
+      head.append(eyebrow, title, overview, context); article.append(head);
+      (project.sections || []).forEach((section, i) => appendResearchSection(article, section, i));
+      if (project.metrics?.length) {
+        const metrics = document.createElement("section"); metrics.className = "research-section";
+        const h = document.createElement("h2"); h.textContent = "Selected results"; metrics.append(h);
+        const grid = document.createElement("div"); grid.className = "research-metrics";
+        project.metrics.forEach(([value, label]) => {
+          const item = document.createElement("div"); item.className = "research-metric";
+          const strong = document.createElement("strong"); strong.textContent = value;
+          const span = document.createElement("span"); span.textContent = label;
+          item.append(strong, span); grid.append(item);
+        });
+        metrics.append(grid); article.append(metrics);
+      }
+      if (project.citation || project.links?.length) {
+        const cite = document.createElement("section"); cite.className = "research-section";
+        const h = document.createElement("h2"); h.textContent = "Publication and record"; cite.append(h);
+        if (project.citation) { const c = document.createElement("p"); c.className = "research-citation"; c.textContent = project.citation; cite.append(c); }
+        if (project.links?.length) {
+          const links = document.createElement("p"); links.className = "research-citation";
+          project.links.forEach((item, i) => { if (i) links.append(" · "); links.append(linkNode(item.label + " ↗", item.url)); }); cite.append(links);
+        }
+        article.append(cite);
+      }
+      const index = PROJECTS.findIndex(item => item.id === project.id);
+      const nav = document.createElement("nav"); nav.className = "research-nav"; nav.setAttribute("aria-label", "Research navigation");
+      const prev = document.createElement("button"); prev.type = "button"; prev.textContent = index > 0 ? "← " + (PROJECTS[index - 1].listTitle || PROJECTS[index - 1].title) : "← Selected Research";
+      prev.addEventListener("click", () => index > 0 ? navigate("work/" + PROJECTS[index - 1].id) : navigate(""));
+      const next = document.createElement("button"); next.type = "button"; next.textContent = index < PROJECTS.length - 1 ? (PROJECTS[index + 1].listTitle || PROJECTS[index + 1].title) + " →" : "Back to top ↑";
+      next.addEventListener("click", () => index < PROJECTS.length - 1 ? navigate("work/" + PROJECTS[index + 1].id) : window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+      nav.append(prev, next); article.append(nav);
+      const end = document.createElement("div"); end.className = "research-end";
+      const label = document.createElement("span"); label.textContent = "Adarsh Gupta / Selected Research";
+      const home = linkNode("Return to overview ↑", "#"); home.removeAttribute("target"); home.removeAttribute("rel"); home.addEventListener("click", e => { e.preventDefault(); navigate(""); });
+      end.append(label, home); article.append(end);
+      return article;
+    }
+
+    function drawStage() {
+      const main = $("main"); main.textContent = "";
+      if (view.kind === "project") {
+        const project = currentProject(); if (!project) return;
+        const stage = document.createElement("section"); stage.className = "stage";
+        stage.setAttribute("aria-label", project.title + " research page");
+        stage.append(createResearchPage(project)); main.append(stage);
+      } else if (view.kind === "record") renderRecord(main);
+    }
+
+    function appendRecordRows(parent, rows) {
+      rows.forEach(row => {
+        const line = document.createElement("article"); line.className = "index-row";
+        const date = document.createElement("div"); date.className = "index-date"; date.textContent = row.date || "";
+        const body = document.createElement("div"), name = document.createElement("div"); name.className = "index-title"; name.textContent = row.title; body.append(name);
+        if (row.detail) { const detail = document.createElement("p"); detail.className = "index-detail"; detail.textContent = row.detail; body.append(detail); }
+        if (row.links?.length) {
+          const links = document.createElement("div"); links.className = "index-links";
+          row.links.forEach((item, i) => { if (i) links.append(" / "); links.append(linkNode(item.label + " ↗", item.url)); }); body.append(links);
+        }
+        line.append(date, body); parent.append(line);
+      });
+    }
+
+    function appendRecordSection(parent, title, rows) {
+      const section = document.createElement("section"); section.className = "index-section";
+      const h = document.createElement("h2"); h.textContent = title; section.append(h);
+      appendRecordRows(section, rows); parent.append(section);
+    }
+
+    function appendPublicationSection(parent) {
+      const section = document.createElement("section"); section.className = "index-section publication-section";
+      const h = document.createElement("h2"); h.textContent = "Publications"; section.append(h);
+      [
+        ["Journal articles", JOURNAL_ARTICLES],
+        ["Journal manuscripts under review", JOURNAL_UNDER_REVIEW],
+        ["Peer-reviewed conference proceedings", PROCEEDINGS],
+        ["Conference presentations", PRESENTATIONS]
+      ].forEach(([label, rows]) => {
+        const sub = document.createElement("h3"); sub.className = "index-subheading"; sub.textContent = label; section.append(sub);
+        appendRecordRows(section, rows);
+      });
+      parent.append(section);
+    }
+
+    function renderRecord(main) {
+      const page = document.createElement("div"); page.className = "index-page";
+      const head = document.createElement("header"); head.className = "index-head record-in";
+      const h = document.createElement("h1"); h.textContent = "Academic & Professional Record";
+      const note = document.createElement("span"); note.textContent = "Adarsh Gupta / 2022—2026"; head.append(h, note); page.append(head);
+      appendRecordSection(page, "Education", EDUCATION);
+      appendPublicationSection(page);
+      appendRecordSection(page, "Research Experiences", RESEARCH_EXPERIENCES);
+      appendRecordSection(page, "Industry Experiences", INDUSTRY_EXPERIENCES);
+      appendRecordSection(page, "Technical Projects", TECHNICAL_PROJECTS);
+      appendRecordSection(page, "Teaching, Service and Leadership", SERVICE);
+      appendRecordSection(page, "Honors and Awards", AWARDS);
+      const skills = document.createElement("section"); skills.className = "index-section";
+      const sh = document.createElement("h2"); sh.textContent = "Technical Skills"; skills.append(sh);
+      SKILLS.forEach(([label, detail]) => {
+        const row = document.createElement("p"); row.className = "skills-line";
+        const strong = document.createElement("strong"); strong.textContent = label + ": ";
+        row.append(strong, document.createTextNode(detail)); skills.append(row);
+      });
+      page.append(skills); main.append(page);
+      if (!reduceMotion) {
+        [...page.querySelectorAll(".index-section")].forEach((node, i) => {
+          node.animate([{ opacity: 0, transform: "translateY(8px)", filter: "blur(2px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+            { duration: 420, delay: 55 + i * 48, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+        });
+      }
+    }
+
+    function updateAddress() {
+      const path = view.kind === "project" ? "work/" + view.id : view.kind === "home" ? "" : view.kind;
+      const descriptions = {
+        home: "Selected research in robotics, spatial AI, graph learning, and biomedical machine learning.",
+        about: SITE.about,
+        contact: "Contact Adarsh Gupta — email, phone and GitHub.",
+        record: "Education, publications, research experience, industry experience, technical projects, teaching, awards, and technical skills."
+      };
+      document.title = view.kind === "project" ? currentProject().title + " — Adarsh Gupta" : view.kind === "record" ? "Academic & Professional Record — Adarsh Gupta" : view.kind === "about" ? "About — Adarsh Gupta" : view.kind === "contact" ? "Contact — Adarsh Gupta" : "Adarsh Gupta";
+      document.querySelector('meta[name="description"]').content = view.kind === "project" ? currentProject().about : descriptions[view.kind];
+    }
+
+    function makeGhost(element) {
+      if (!element || reduceMotion || isPhone()) return null;
+      const rect = element.getBoundingClientRect(), ghost = element.cloneNode(true);
+      ghost.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      ghost.querySelectorAll("button,a").forEach(node => { node.removeAttribute("data-go"); node.removeAttribute("data-project"); });
+      ghost.classList.add("transition-ghost"); ghost.setAttribute("aria-hidden", "true");
+      Object.assign(ghost.style, { position: "fixed", top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", margin: 0, zIndex: 10, pointerEvents: "none" });
+      return ghost;
+    }
+    function playGhost(ghost) {
+      if (!ghost) return;
+      document.body.append(ghost);
+      const animation = ghost.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-8px)", filter: "blur(2px)" }], { duration: 190, easing: "cubic-bezier(.4,0,1,1)" });
+      animation.finished.catch(() => {}).then(() => ghost.remove());
+    }
+
+    // Original Type Library / Selected Works label transition, adapted to
+    // Academic Record / Selected Research.
+    function setIndexLabel(label) {
+      const button = $("bIndex"), box = button.querySelector(".lbl"), old = box.lastElementChild;
+      if (!old || old.textContent === label) return;
+      if (reduceMotion) { old.textContent = label; box.style.width = ""; return; }
+      [...box.children].slice(0, -1).forEach(node => node.remove());
+      const startWidth = old.offsetWidth;
+      const next = document.createElement("span"); next.className = "in"; next.textContent = label;
+      box.style.width = startWidth + "px"; box.append(next); void box.offsetWidth;
+      box.style.width = next.offsetWidth + "px";
+      old.classList.add("going"); next.classList.add("now");
+      setTimeout(() => {
+        if (!next.isConnected || box.lastElementChild !== next) return;
+        old.remove(); next.className = ""; box.style.width = "";
+      }, 420);
+    }
+
+    function render() {
+      const previousKind = view.kind;
+      view = stateFromHash();
+      const enteringRecord = previousKind !== "record" && view.kind === "record";
+      const leavingRecord = previousKind === "record" && view.kind !== "record";
+      const ghost = enteringRecord ? makeGhost($("works").closest(".receipt")) : leavingRecord ? makeGhost($("main").querySelector(".index-page")) : null;
+      if (view.kind === "project") { viewed.add(view.id); writeStore("ag-viewed", [...viewed]); }
+      document.body.classList.toggle("active", view.kind !== "home");
+      document.body.classList.toggle("lib", view.kind === "record");
+      $("bIndex").classList.toggle("on", view.kind === "record");
+      $("bIndex").setAttribute("aria-expanded", String(view.kind === "record"));
+      setIndexLabel(view.kind === "record" ? "Selected Research" : "Academic Record");
+      $("works").querySelectorAll("button[data-project]").forEach(button => button.classList.toggle("on", view.kind === "project" && button.dataset.project === view.id));
+      setPanel(); drawStage(); updateAddress();
+      playGhost(ghost);
+      if (leavingRecord && !reduceMotion) {
+        [...$("works").querySelectorAll("li")].forEach((node, i) => node.animate([{ opacity: 0, transform: "translateY(8px)", filter: "blur(2px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 430, delay: 90 + i * 22, easing: "cubic-bezier(.16,1,.3,1)" }));
+      }
+      if (enteringRecord && isPhone()) window.scrollTo(0, 0);
+      if (view.kind === "project" && isPhone()) window.scrollTo(0, 0);
+    }
+
+    /* First-visit preview: the highlighted item and its text preview glide down
+       alongside the selected-research list. Any real interaction interrupts it. */
+    function startIntro() {
+      if (reduceMotion || view.kind !== "home" || introStopped || isPhone()) {
+        document.body.classList.add("br-go"); startNudge(); return;
+      }
+      const receipt = document.querySelector(".receipt"), list = $("works");
+      const buttons = [...list.querySelectorAll("button[data-project]")];
+      if (!buttons.length) { document.body.classList.add("br-go"); return; }
+      const peek = document.createElement("div"); peek.className = "intro-peek"; peek.setAttribute("aria-hidden", "true");
+      let stopped = false, raf = 0, timers = [];
+      const finish = () => {
+        if (stopped) return; stopped = true; introStopped = true;
+        timers.forEach(clearTimeout); cancelAnimationFrame(raf); buttons.forEach(button => button.classList.remove("peek"));
+        peek.classList.add("out"); setTimeout(() => peek.remove(), 380);
+        ["pointerdown", "keydown", "wheel", "touchstart"].forEach(type => removeEventListener(type, finish, true));
+        document.body.classList.add("br-go"); startNudge();
+      };
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(type => addEventListener(type, finish, true));
+      const moved = event => { if (event.movementX || event.movementY) finish(); };
+      receipt.addEventListener("pointermove", moved);
+      const n = buttons.length, T = 1700, started = performance.now();
+      const inverseEase = x => (1 - Math.sin(3 * Math.asin(.5 - x))) / 2;
+      const ys = buttons.map(button => button.getBoundingClientRect().top + button.getBoundingClientRect().height / 2);
+      const listRect = list.getBoundingClientRect();
+      peek.style.setProperty("--fx", Math.round(listRect.right + 48) + "px");
+      document.body.append(peek);
+      let pos = ys[0] - 65, last = started;
+      const glide = now => {
+        if (stopped) return;
+        const f = (n - 1) * inverseEase(Math.min(1, (now - started) / T));
+        const i = Math.min(n - 2, Math.floor(f));
+        const target = n === 1 ? ys[0] - 65 : ys[i] + (ys[i + 1] - ys[i]) * (f - i) - 65;
+        pos += (target - pos) * (1 - Math.exp(-(now - last) / 70)); last = now;
+        peek.style.setProperty("--fy", pos.toFixed(1) + "px");
+        if (now - started < T + 500) raf = requestAnimationFrame(glide);
+      };
+      raf = requestAnimationFrame(glide);
+      buttons.forEach((button, i) => timers.push(setTimeout(() => {
+        if (stopped) return;
+        buttons.forEach(item => item.classList.remove("peek")); button.classList.add("peek");
+        const project = projectById(button.dataset.project);
+        peek.innerHTML = "";
+        const no = document.createElement("div"); no.className = "peek-no"; no.textContent = "RESEARCH / " + project.no;
+        const title = document.createElement("div"); title.className = "peek-title"; title.textContent = project.title;
+        const sub = document.createElement("div"); sub.className = "peek-sub"; sub.textContent = project.area + " · " + project.period;
+        peek.append(no, title, sub);
+        if (i === n - 1) timers.push(setTimeout(finish, 850));
+      }, T * (n === 1 ? 0 : inverseEase(i / (n - 1))))));
+    }
+
+    /* A quiet typographic nudge for an idle visitor, copied from the reference. */
+    function startNudge() {
+      if (reduceMotion || view.kind !== "home" || visitorTouched) return;
+      const first = $("works").querySelector("button[data-project]"); if (!first) return;
+      const events = ["pointerdown", "keydown", "touchstart"];
+      const stop = () => { clearTimeout(wait); first.classList.remove("nudge"); events.forEach(type => removeEventListener(type, stop, true)); };
+      const wait = setTimeout(() => { if (view.kind === "home" && !visitorTouched) first.classList.add("nudge"); }, 3000);
+      events.forEach(type => addEventListener(type, stop, true));
+    }
+    ["pointerdown", "keydown", "touchstart"].forEach(type => addEventListener(type, () => { visitorTouched = true; }, { once: true, capture: true }));
+
+    /* Visitor receipt: faithful adaptation of the reference's torn-paper
+       thermal slip, line-by-line feed, synthesized printer sound and marker-ink
+       tag reveal. Original tag PNGs are read from images/tags/ when installed. */
+    const TAG_FILES = Array.from({ length: 18 }, (_, i) => "images/tags/tag-" + String(i + 1).padStart(2, "0") + ".png");
+    const tagCache = {};
+    const loadTagImage = src => tagCache[src] || (tagCache[src] = new Promise((resolve, reject) => {
+      const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = src;
+    }));
+    const pad2 = value => String(value).padStart(2, "0");
+    function today() {
+      const date = new Date();
+      return pad2(date.getDate()) + " " + date.toLocaleString("en-GB", { month: "short" }).toUpperCase().slice(0, 3) + " " + date.getFullYear();
+    }
+    function elapsed() {
+      const seconds = Math.max(0, Math.round((Date.now() - visitStart) / 1000));
+      const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds / 60) % 60;
+      return (hours ? hours + ":" + pad2(minutes) : minutes) + ":" + pad2(seconds % 60);
+    }
+
+    // Rows are arranged as the original two-column receipt. Short labels keep
+    // the research titles crisp at the reference's 12px Supply size.
+    function receiptRows() {
+      const items = PROJECTS.filter(project => viewed.has(project.id));
+      const names = {
+        "mmg-slam": "MMG-SLAM",
+        "privacy-slam": "PRIVACY SLAM",
+        "st-graph": "GRAPH LEARNING",
+        "digital-twin": "DIGITAL TWIN",
+        "multiomics": "MULTI-OMICS"
+      };
+      const rows = [
+        ["ADARSH GUPTA"], ["ACADEMIC PORTFOLIO"],
+        ["", "VISITOR RECEIPT"], ["", today()], "rule",
+        ["RESEARCH", "EXPLORED"]
+      ];
+      if (items.length) items.forEach(project => rows.push([project.no, (names[project.id] || project.listTitle || project.title).toUpperCase()]));
+      else rows.push(["—", "NOTHING YET"]);
+      rows.push("rule", ["ITEMS:", pad2(items.length)], ["TIME:", elapsed()], "rule", [],
+        ["THANKS FOR LOOKING", "", "center"],
+        [(location.host || "ADARSH GUPTA").toUpperCase(), "", "center"]);
+      return rows;
+    }
+
+    // Original 200px torn-paper slip and typographic rhythm.
+    const PAPER = { pad: 10, col: 180, top: 24, bottom: 26, tooth: 5, depth: 2.5 };
+    PAPER.w = PAPER.col + PAPER.pad * 2;
+    function layoutReceipt() {
+      const rows = receiptRows(), ops = [];
+      let base = PAPER.top + 8.4, listTop = 0, listBottom = 0, inList = false;
+      for (const row of rows) {
+        if (row === "rule") {
+          const y = base - 15.2 + 8;
+          ops.push({ rule: y });
+          if (inList) { listBottom = base - 15.2 + 3; inList = false; }
+          base = y + 8 + 8.4;
+          continue;
+        }
+        if (row[0] === "RESEARCH" && row[1] === "EXPLORED") { listTop = base - 8.4; inList = true; }
+        if (row.length) ops.push({ base: row[2] === "center" ? base - 1 : base, left: row[0], right: row[1], center: row[2] === "center" });
+        base += 15.2;
+      }
+      return { ops, h: base - 15.2 + 3.1 + PAPER.bottom, listTop, listBottom };
+    }
+
+    // Original tag placements, centred relative to the viewed-project list.
+    const TAG_SPOTS = {
+      1: [81, -5, 76, -18], 2: [94, 18, 156, -9], 3: [100, 1.5, 200, 0],
+      4: [115, 48.5, 172, -46], 5: [105, 3.5, 164, 0], 6: [87, 51.5, 216, -54],
+      7: [97, 19.5, 126, 0], 9: [107, 10.5, 190, 0], 10: [92, -3, 188, 0],
+      11: [95, -3.5, 144, 0], 12: [94, 26, 128, 46], 13: [88, 9, 292, -66],
+      14: [84, 12, 100, 0], 15: [103, -3, 184, 0], 16: [87, 8.5, 106, -11],
+      17: [103, -30.5, 150, -3], 18: [94, 2, 92, 0]
+    };
+    let lastTag = 0;
+
+    // A generated fallback keeps the print interaction complete if the tag
+    // PNGs have not yet been copied into the repository.
+    function fallbackTag() {
+      const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 210;
+      const ctx = canvas.getContext("2d");
+      ctx.translate(450, 105); ctx.rotate(-.035); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "italic 900 92px Georgia, serif"; ctx.fillStyle = "#000";
+      ctx.fillText(STAMPS[stampChoice].replace(" / ", "  "), 0, 0);
+      ctx.lineWidth = 3; ctx.strokeStyle = "#000"; ctx.strokeRect(-430, -91, 860, 182);
+      return canvas;
+    }
+    async function newTag(layout) {
+      const ids = Object.keys(TAG_SPOTS).map(Number).filter(id => id !== lastTag);
+      const id = ids[Math.floor(Math.random() * ids.length)]; lastTag = id;
+      const [cx, dy, width, rotation] = TAG_SPOTS[id];
+      let image;
+      try { image = await loadTagImage(TAG_FILES[id - 1]); }
+      catch (_) { image = fallbackTag(); }
+      return {
+        im: image, w: width, h: width * image.height / image.width,
+        cx, cy: (layout.listTop + layout.listBottom) / 2 + dy * 15.2 / 16,
+        rot: rotation * Math.PI / 180
+      };
+    }
+
+    // Turn a black artwork stamp into white ink and measure its horizontal bounds.
+    function inkCanvas(tag, scale) {
+      const width = Math.round(tag.w * scale), height = Math.round(tag.h * scale);
+      const ink = document.createElement("canvas"); ink.width = width; ink.height = height;
+      const ctx = ink.getContext("2d"); ctx.drawImage(tag.im, 0, 0, width, height);
+      ctx.globalCompositeOperation = "source-in"; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, width, height);
+      const alpha = ctx.getImageData(0, 0, width, height).data, occupied = [];
+      for (let x = 0; x < width; x++) for (let y = 0; y < height; y++) {
+        if (alpha[(y * width + x) * 4 + 3] > 8) { occupied.push(x); break; }
+      }
+      ink.from = occupied.length ? occupied[0] / width : 0;
+      ink.to = occupied.length ? (occupied[occupied.length - 1] + 1) / width : 1;
+      return ink;
+    }
+    // A rounded marker nib moves along a softly wavering path, revealing the tag.
+    function drawTagInto(ctx, tag, ink, progress) {
+      if (progress <= 0) return;
+      ctx.save(); ctx.translate(tag.cx, tag.cy); ctx.rotate(tag.rot);
+      if (progress < 1) {
+        const width = tag.w, height = tag.h, radius = height * .6;
+        const waves = Math.max(2, Math.round(width / height * 2)), count = Math.max(2, Math.ceil(90 * progress));
+        ctx.beginPath();
+        for (let i = 0; i <= count; i++) {
+          const q = progress * i / count;
+          const x0 = -width / 2 + ink.from * width - radius * .9;
+          const x1 = Math.max(x0, -width / 2 + ink.to * width - radius * .9);
+          const x = x0 + q * (x1 - x0), y = Math.sin(q * Math.PI * waves) * height * .35;
+          ctx.moveTo(x + radius, y); ctx.arc(x, y, radius, 0, Math.PI * 2);
+        }
+        ctx.clip();
+      }
+      ctx.drawImage(ink, -tag.w / 2, -tag.h / 2, tag.w, tag.h); ctx.restore();
+    }
+
+    async function drawPaper(layout, tag, scale) {
+      try { if (document.fonts?.load) await document.fonts.load("300 " + 12 * scale + "px Supply"); } catch (_) {}
+      const width = PAPER.w, height = layout.h, tooth = PAPER.tooth, depth = PAPER.depth;
+      const canvas = document.createElement("canvas"); canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+      const ctx = canvas.getContext("2d"); ctx.scale(scale, scale);
+      ctx.beginPath(); ctx.moveTo(0, depth);
+      for (let x = 0; x < width; x += tooth) { ctx.lineTo(x + tooth / 2, 0); ctx.lineTo(Math.min(x + tooth, width), depth); }
+      ctx.lineTo(width, height - depth);
+      for (let x = width; x > 0; x -= tooth) { ctx.lineTo(x - tooth / 2, height); ctx.lineTo(Math.max(x - tooth, 0), height - depth); }
+      ctx.closePath(); ctx.fillStyle = "#f0f0f0"; ctx.fill();
+      const x0 = PAPER.pad, x1 = PAPER.pad + PAPER.col;
+      ctx.fillStyle = "#000"; ctx.textBaseline = "alphabetic";
+      for (const op of layout.ops) {
+        if (op.rule !== undefined) {
+          for (let x = x0; x < x1; x += 4) ctx.fillRect(x, op.rule, 2, .5);
+          continue;
+        }
+        let size = 12; ctx.font = '300 12px Supply, "Courier New", monospace';
+        const widest = ctx.measureText(op.left || "").width;
+        if (op.center && widest > PAPER.col) { size = 12 * PAPER.col / widest; ctx.font = '300 ' + size + 'px Supply, "Courier New", monospace'; }
+        if (op.center) { ctx.textAlign = "center"; ctx.fillText(op.left || "", width / 2, op.base); continue; }
+        if (op.left) { ctx.textAlign = "left"; ctx.fillText(op.left, x0, op.base); }
+        if (op.right) { ctx.textAlign = "right"; ctx.fillText(op.right, x1, op.base); }
+      }
+      if (tag) drawTagInto(ctx, tag, inkCanvas(tag, scale), 1);
+      return canvas;
+    }
+    async function drawStory(layout, tag) {
+      const width = 1080, height = 1920;
+      const scale = Math.min(4.5, (height - 240) / layout.h);
+      const paper = await drawPaper(layout, tag, scale);
+      const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(paper, Math.round((width - paper.width) / 2), Math.round((height - paper.height) / 2));
+      return canvas;
+    }
+
+    let storyJob = null, inkAnim = 0, feedAnim = 0, feedSoundTimer = 0, printRun = 0;
+    let printerAudio = null;
+    function printerSound(steps, every) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        printerAudio = printerAudio || new AudioContextClass();
+        if (printerAudio.state === "suspended") printerAudio.resume();
+        const t = printerAudio.currentTime + .02, length = steps * every / 1000;
+        const noise = printerAudio.createBuffer(1, printerAudio.sampleRate * (length + .2), printerAudio.sampleRate);
+        const data = noise.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const source = printerAudio.createBufferSource(); source.buffer = noise;
+        const band = printerAudio.createBiquadFilter(); band.type = "bandpass"; band.frequency.value = 2600; band.Q.value = .9;
+        const gain = printerAudio.createGain(); gain.gain.setValueAtTime(0, t);
+        for (let i = 0; i < steps; i++) {
+          const at = t + i * every / 1000;
+          gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.05, at + .008);
+          gain.gain.exponentialRampToValueAtTime(.004, at + every / 1000 * .8);
+        }
+        gain.gain.linearRampToValueAtTime(0, t + length + .05);
+        const motor = printerAudio.createOscillator(); motor.type = "sawtooth"; motor.frequency.value = 95;
+        const low = printerAudio.createBiquadFilter(); low.type = "lowpass"; low.frequency.value = 300;
+        const hum = printerAudio.createGain(); hum.gain.setValueAtTime(0, t);
+        hum.gain.linearRampToValueAtTime(.018, t + .05); hum.gain.setValueAtTime(.018, t + length - .05);
+        hum.gain.linearRampToValueAtTime(0, t + length + .05);
+        source.connect(band).connect(gain).connect(printerAudio.destination);
+        motor.connect(low).connect(hum).connect(printerAudio.destination);
+        source.start(t); source.stop(t + length + .2); motor.start(t); motor.stop(t + length + .1);
+      } catch (_) {}
+    }
+    function feedSlip(height, done, run) {
+      const slip = $("pmSlip"), modal = $("printModal");
+      cancelAnimationFrame(feedAnim); modal.classList.remove("fed");
+      if (reduceMotion) { slip.style.transform = ""; modal.classList.add("fed"); done(); return; }
+      modal.classList.add("feeding");
+      const STEP = 14, EVERY = 55, steps = Math.ceil(height / STEP), start = performance.now() + 150;
+      slip.style.transform = `translateY(${height}px)`;
+      clearTimeout(feedSoundTimer); feedSoundTimer = setTimeout(() => { if (run === printRun) printerSound(steps, EVERY); }, 150);
+      const tick = now => {
+        if (run !== printRun || modal.hidden) return;
+        const elapsedMs = Math.max(0, now - start), index = Math.floor(elapsedMs / EVERY);
+        const within = Math.min(1, (elapsedMs % EVERY) / (EVERY * .6));
+        const fed = Math.min(height, (index + 1 - Math.pow(1 - within, 2)) * STEP);
+        slip.style.transform = `translateY(${(height - fed).toFixed(2)}px)`;
+        if (fed < height) { feedAnim = requestAnimationFrame(tick); return; }
+        modal.classList.remove("feeding"); modal.classList.add("fed"); done();
+      };
+      feedAnim = requestAnimationFrame(tick);
+    }
+
+    // The drawn 12px Supply face is displayed at 13px, as in the reference.
+    const SLIP_SCALE = 13 / 12;
+    function writeTag(layout, tag, delay = 250, done = () => {}) {
+      const canvas = $("pmInk"), scale = 3 * SLIP_SCALE;
+      cancelAnimationFrame(inkAnim);
+      let ctx = canvas.getContext("2d"); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!layout || !tag) { done(); return; }
+      canvas.width = Math.round(PAPER.w * scale); canvas.height = Math.round(layout.h * scale);
+      ctx = canvas.getContext("2d");
+      const ink = inkCanvas(tag, scale);
+      const draw = progress => { ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, PAPER.w, layout.h); drawTagInto(ctx, tag, ink, progress); };
+      if (reduceMotion) { draw(1); done(); return; }
+      const start = performance.now() + delay, duration = 900;
+      const tick = now => {
+        const progress = Math.max(0, Math.min(1, (now - start) / duration));
+        draw(progress - Math.sin(2 * Math.PI * progress) / (2 * Math.PI));
+        if (progress < 1) inkAnim = requestAnimationFrame(tick); else done();
+      };
+      inkAnim = requestAnimationFrame(tick);
+    }
+
+    async function showPrint(feed = true) {
+      const run = ++printRun;
+      cancelAnimationFrame(feedAnim); cancelAnimationFrame(inkAnim); clearTimeout(feedSoundTimer);
+      writeTag(null, null);
+      const layout = layoutReceipt();
+      const tag = await newTag(layout).catch(() => null);
+      if (run !== printRun) return;
+      const blankSlip = await drawPaper(layout, null, 3 * SLIP_SCALE);
+      if (run !== printRun) return;
+      const image = $("pmImg"); image.src = blankSlip.toDataURL("image/png");
+      image.style.width = PAPER.w * SLIP_SCALE + "px"; image.style.height = layout.h * SLIP_SCALE + "px";
+      $("printModal").hidden = false;
+      const written = new Promise(resolve => {
+        const finish = () => writeTag(layout, tag, feed ? 500 : 250, resolve);
+        if (feed) feedSlip(layout.h * SLIP_SCALE, finish, run); else { $("printModal").classList.remove("feeding"); finish(); }
+      });
+      storyJob = written.then(() => drawStory(layout, tag)).then(canvas => new Promise(resolve => canvas.toBlob(resolve, "image/png")));
+    }
+    function closePrint() {
+      printRun++; cancelAnimationFrame(feedAnim); cancelAnimationFrame(inkAnim); clearTimeout(feedSoundTimer);
+      $("printModal").hidden = true; $("printModal").classList.remove("feeding"); $("bPrint").focus();
+    }
+    async function sharePrint() {
+      const blob = storyJob ? await storyJob : null;
+      if (blob) {
+        const file = new File([blob], "adarsh-gupta-portfolio-receipt.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          try { await navigator.share({ files: [file], title: "Adarsh Gupta — Visitor Receipt", text: "My receipt from Adarsh Gupta's academic portfolio. " + location.href }); return; }
+          catch (_) { /* continue to link fallback */ }
+        }
+      }
+      try { await navigator.clipboard.writeText(location.href); const button = document.querySelector('[data-pm="share"]'); button.textContent = "(Link Copied)"; setTimeout(() => button.textContent = "(Share)", 1400); }
+      catch (_) { window.prompt("Copy this portfolio link", location.href); }
+    }
+    async function savePrint() {
+      const blob = storyJob ? await storyJob : null;
+      if (!blob) return;
+      const url = URL.createObjectURL(blob), anchor = document.createElement("a");
+      anchor.href = url; anchor.download = "adarsh-gupta-portfolio-receipt.png";
+      document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function handleClick(event) {
+      const go = event.target.closest("[data-go]");
+      if (go) {
+        if (go.dataset.go === "record" && view.kind === "record") navigate("");
+        else navigate(go.dataset.go === "home" ? "" : go.dataset.go);
+        return;
+      }
+      const project = event.target.closest("[data-project]");
+      if (project) { navigate("work/" + project.dataset.project); return; }
+      const action = event.target.closest("[data-pm]");
+      if (action) {
+        ({ share: sharePrint, save: savePrint, shuffle: () => { stampChoice = (stampChoice + 1) % STAMPS.length; showPrint(false); }, close: closePrint })[action.dataset.pm](); return;
+      }
+      if (event.target === $("printModal")) closePrint();
+    }
+    document.addEventListener("click", handleClick);
+    document.addEventListener("keydown", event => {
+      if (!$("printModal").hidden) { if (event.key === "Escape") closePrint(); return; }
+      if (event.key === "Escape") { navigate(""); return; }
+      if (view.kind !== "project") return;
+      const index = PROJECTS.findIndex(project => project.id === view.id);
+      if (event.key === "ArrowDown") { event.preventDefault(); navigate("work/" + PROJECTS[(index + 1) % PROJECTS.length].id); }
+      if (event.key === "ArrowUp") { event.preventDefault(); navigate("work/" + PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length].id); }
+    });
+
+    window.addEventListener("hashchange", render);
+    window.addEventListener("popstate", render);
+    phoneQuery.addEventListener("change", () => { setPanel(); drawStage(); fitTop(); });
+    $("bPrint").addEventListener("click", showPrint);
+    function fitTop() { const top = document.querySelector(".rc-top"); if (isPhone()) document.documentElement.style.setProperty("--rc-h", top.offsetHeight + "px"); }
+    if ("ResizeObserver" in window) new ResizeObserver(fitTop).observe(document.querySelector(".rc-top")); else window.addEventListener("resize", fitTop);
+
+    buildWorks();
+    render();
+    fitTop();
+    if (view.kind === "home") setTimeout(startIntro, 850); else document.body.classList.add("br-go");
+
+    // Re-wrap receipt paragraphs after fonts and viewport changes.
+    let lastWidth = innerWidth;
+    window.addEventListener("resize", () => { if (Math.abs(innerWidth - lastWidth) > 30) { lastWidth = innerWidth; if (view.kind === "about" || view.kind === "contact" || view.kind === "project") setPanel(); } });
+    if (document.fonts?.ready) document.fonts.ready.then(() => { if (view.kind === "about" || view.kind === "contact" || view.kind === "project") setPanel(); });
+  </script>
+
+  <!-- Original optional animated favicon. The still favicons above remain valid
+       if origami.js is absent or the visitor prefers reduced motion. -->
+  <script src="origami.js"></script>
+  <script>
+    (function () {
+      const safari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent);
+      if (!window.Origami || safari || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const icon = document.createElement('link'); icon.rel = 'icon'; icon.type = 'image/png';
+      const size = 64, canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d'); let last = 0;
+      (function tick(now) {
+        if (!document.hidden && now - last > 66) {
+          last = now; ctx.clearRect(0, 0, size, size);
+          window.Origami.draw(ctx, now, size / 2, size / 2, size * .44);
+          icon.href = canvas.toDataURL('image/png'); if (!icon.isConnected) document.head.append(icon);
+        }
+        requestAnimationFrame(tick);
+      })(0);
+    })();
+  </script>
+</body>
+</html>
